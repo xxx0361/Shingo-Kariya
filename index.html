@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shingo-Kariya Codespaces</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 90%;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .welcome-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #f7f7f7;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-card h3 {
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Crispy Eureka</h1>
+        <p class="welcome-text">
+            GitHub Codespacesへようこそ！<br>
+            このプロジェクトで素晴らしいものを作りましょう
+        </p>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>💻 開発環境</h3>
+                <p>VSCode上で動作する完全なクラウド開発環境です。どこからでもアクセス可能です。</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔧 カスタマイズ</h3>
+                <p>必要な拡張機能やツールを自由にインストールして、理想の開発環境を構築できます。</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌐 共同作業</h3>
+                <p>チームメンバーと簡単に共有でき、リアルタイムでコラボレーションが可能です。</p>
+            </div>
+            <div class="feature-card">
+                <h3>📦 プロジェクト管理</h3>
+                <p>Gitとの完全な統合により、バージョン管理が簡単に行えます。</p>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="https://github.com" class="btn btn-primary">GitHubを開く</a>
+            <button class="btn btn-secondary" onclick="alert('プロジェクトを開始しました！')">プロジェクト開始</button>
+        </div>
+
+        <footer>
+            <p>© 2024 Shingo-Kariya | Powered by GitHub Codespaces</p>
+        </footer>
+    </div>
+
+    <script>
+        // ページ読み込み時のアニメーション
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // コンソールにウェルカムメッセージ
+        console.log('%c🎉 Welcome to Crispy Eureka!', 'font-size: 20px; color: #667eea; font-weight: bold;');
+        console.log('%cHappy Coding! 💻', 'font-size: 16px; color: #764ba2;');
+    </script>
+</body>
+</html>
